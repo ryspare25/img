@@ -26,8 +26,9 @@
       r && r.username === owner && r.images === true
       && Number.isSafeInteger(Number(r.issueStartNumber)) && Number(r.issueStartNumber) >= 1
       && Number.isSafeInteger(Number(r.issueEndNumber))
-      && Number(r.issueEndNumber) >= Number(r.issueStartNumber)
-      && Number(r.issueEndNumber) <= (counts[name] || 0));
+      && (Number(r.issueEndNumber) === 0 && Number(r.issueStartNumber) === 1 && !counts[name]
+          || Number(r.issueEndNumber) >= Number(r.issueStartNumber)
+             && Number(r.issueEndNumber) <= (counts[name] || 0)));
   }
   function parse(record) {
     if (!record || record.identity !== root.href || typeof record.revision !== 'string'
